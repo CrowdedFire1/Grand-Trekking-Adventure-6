@@ -75,11 +75,11 @@ export class MyLevel extends Scene {
 
         // descision image area
         this.background = new Actor({
-            x: width * 3 / 8,
-            y: height * 3 / 8,
+            x: width * 1 / 2,
+            y: height * 3/8,
             z: -1,
-            width: width * 3 / 4,
-            height: height * 3 / 4
+            width: 1920,
+            height: 810
         });
         this.add(this.background);
 
@@ -119,8 +119,8 @@ export class MyLevel extends Scene {
 
     const sprite = image.toSprite();
 
-    const width = this.engine.screen.contentArea.width * 0.75;
-    const height = this.engine.screen.contentArea.height * 0.75;
+    const width = this.engine.screen.contentArea.width * 1;
+    const height = this.engine.screen.contentArea.height * 1;
 
     // Scale image to fit entirely inside the area
     const scale = Math.min(
