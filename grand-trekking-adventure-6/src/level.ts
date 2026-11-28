@@ -3,21 +3,25 @@ import { Player } from "./player";
 import { BottomBar, Hud, OptionArea, PhoneBattery, SanityMeter } from "./hud";
 import { findKeyPressed, findNextEvent, SubEvent, Event, isSubEvent, lookUpEvent, getInitialSubEvent } from "./events";
 
+const width = 1920;  //engine.screen.contentArea.width;
+const height = 1080; //engine.screen.contentArea.height;
+const topHeight = height * 0.75; //810
+const bottomHeight = height * 0.25; //270
+
+
 export class MyLevel extends Scene {
     private background!: ex.Actor;
     private currentBackground: SubEvent | null = null;
     private currentEvent: Event | null = null;
     private readonly eventId = 0;
 
-
+ 
     override onInitialize(engine: Engine): void {
 
         this.currentEvent = lookUpEvent(this.eventId);
         this.currentBackground = getInitialSubEvent(this.eventId);
         this.updateBackground();
-        const width = engine.screen.contentArea.width;
-        const height = engine.screen.contentArea.height;
-
+      
         const centreX = width / 2;
         const centreY = height / 2;
 
@@ -75,11 +79,11 @@ export class MyLevel extends Scene {
 
         // descision image area
         this.background = new Actor({
-            x: width * 1 / 2,
-            y: height * 3/8,
+            x: width / 2,
+            y: topHeight / 2,
             z: -1,
-            width: 1920,
-            height: 810
+            width,
+            height: topHeight
         });
         this.add(this.background);
 
@@ -119,15 +123,12 @@ export class MyLevel extends Scene {
 
     const sprite = image.toSprite();
 
-    const width = this.engine.screen.contentArea.width * 1;
-    const height = this.engine.screen.contentArea.height * 1;
-
     // Scale image to fit entirely inside the area
     const scale = Math.min(
-        width / sprite.width,
-        height / sprite.height
+            width / sprite.width,
+            topHeight / sprite.height
     );
-
+    
     sprite.scale = new Vector(scale, scale);
 
     this.background.graphics.use(sprite);
