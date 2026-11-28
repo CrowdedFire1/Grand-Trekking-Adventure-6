@@ -1,10 +1,11 @@
 import { Actor, DefaultLoader, Engine, ExcaliburGraphicsContext, ImageSource, Scene, SceneActivationContext, Vector } from "excalibur";
 import { Player } from "./player";
 import { BottomBar, Hud, PhoneBattery, SanityMeter } from "./hud";
+import { findKeyPressed, findNextEvent, SubEvent } from "./events";
 
 export class MyLevel extends Scene {
     private background!: ex.Actor;
-    private currentBackground = 0;
+    private currentBackground: SubEvent | null = null;
 
     override onInitialize(engine: Engine): void {
         const width = engine.screen.contentArea.width;
@@ -66,13 +67,14 @@ export class MyLevel extends Scene {
         this.add(this.background);
 
         engine.input.keyboard.on('press', (evt) => {
-            if (evt.key === 'KeyB') {
-                this.currentBackground =
-                    (this.currentBackground + 1) % this.backgrounds.length;
+            if (evt.key === 'Digit1' || evt.key === 'Digit2' || evt.key === 'Digit3' || evt.key === 'Digit4') {
 
-                this.background.graphics.use(
-                    this.backgrounds[this.currentBackground].toSprite()
-                );
+                this.currentBackground = findNextEvent(this.currentBackground?.id ?? {id: '0'}, findKeyPressed(evt.key));
+                if (this.currentBackground) {
+                    this.background.graphics.use(
+                        new ImageSource(this.currentBackground.image).toSprite()
+                    );
+                }
             }
         });
     }
