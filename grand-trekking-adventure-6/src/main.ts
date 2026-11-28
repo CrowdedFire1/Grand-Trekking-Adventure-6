@@ -8,7 +8,7 @@ import { Hud, PhoneBattery, SanityMeter } from "./hud";
 const game = new Engine({
   width: 1920, // Logical width and height in game pixels
   height: 1080,
-  displayMode: DisplayMode.FitScreenAndFill, // Display mode tells excalibur how to fill the window
+  displayMode: DisplayMode.FitScreen, // Display mode tells excalibur how to fill the window
   pixelArt: true, // pixelArt will turn on the correct settings to render pixel art without jaggies or shimmering artifacts
   scenes: {
     start: MyLevel
