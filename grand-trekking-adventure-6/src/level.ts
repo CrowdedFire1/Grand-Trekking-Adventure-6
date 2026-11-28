@@ -1,13 +1,20 @@
 import { Actor, DefaultLoader, Engine, ExcaliburGraphicsContext, ImageSource, Scene, SceneActivationContext, Vector } from "excalibur";
 import { Player } from "./player";
 import { BottomBar, Hud, PhoneBattery, SanityMeter } from "./hud";
-import { findKeyPressed, findNextEvent, SubEvent } from "./events";
+import { findKeyPressed, findNextEvent, SubEvent, Event, isSubEvent, lookUpEvent, getInitialSubEvent } from "./events";
 
 export class MyLevel extends Scene {
     private background!: ex.Actor;
     private currentBackground: SubEvent | null = null;
+    private currentEvent: Event | null = null;
+    private readonly eventId = 0;
+
 
     override onInitialize(engine: Engine): void {
+
+        this.currentEvent = lookUpEvent(this.eventId);
+        this.currentBackground = getInitialSubEvent(this.eventId);
+        this.updateBackground();
         const width = engine.screen.contentArea.width;
         const height = engine.screen.contentArea.height;
 
@@ -52,41 +59,65 @@ export class MyLevel extends Scene {
 
         this.add(hud);
 
+        // descision image area
         this.background = new Actor({
-            x: 0,
-            y: 0,
+            x: width * 3 / 8,
+            y: height * 3 / 8,
             z: -1,
-            width: width/4 * 3,
-            height: height/4 * 3
+            width: width * 3 / 4,
+            height: height * 3 / 4
         });
-
-        this.background.graphics.use(
-            this.backgrounds[0].toSprite()
-        );
-
         this.add(this.background);
 
         engine.input.keyboard.on('press', (evt) => {
-            if (evt.key === 'Digit1' || evt.key === 'Digit2' || evt.key === 'Digit3' || evt.key === 'Digit4') {
+            const choiceIndex = findKeyPressed(evt.key);
 
-                this.currentBackground = findNextEvent(this.currentBackground?.id ?? {id: '0'}, findKeyPressed(evt.key));
-                if (this.currentBackground) {
-                    this.background.graphics.use(
-                        new ImageSource(this.currentBackground.image).toSprite()
-                    );
-                }
+            if (choiceIndex === undefined || !this.currentBackground) {
+                return;
             }
+
+            const nextSubEvent = findNextEvent(
+                this.eventId,
+                this.currentBackground.id,
+                choiceIndex
+            );
+
+            if (!nextSubEvent) {
+                console.log('No valid event for this choice');
+                return;
+            }
+
+            this.currentBackground = nextSubEvent;
+
+            this.updateBackground();
         });
     }
 
-    private backgrounds = [
-        new ImageSource('/assets/background1.png'),
-        new ImageSource('/assets/background2.png'),
-        new ImageSource('/assets/background3.png')
-    ];
+    private async updateBackground(): Promise<void> {
+    if (!this.currentBackground) return;
+
+    const image = new ImageSource(this.currentBackground.image);
+
+    await image.load();
+
+    const sprite = image.toSprite();
+
+    const width = this.engine.screen.contentArea.width * 0.75;
+    const height = this.engine.screen.contentArea.height * 0.75;
+
+    // Scale image to fit entirely inside the area
+    const scale = Math.min(
+        width / sprite.width,
+        height / sprite.height
+    );
+
+    sprite.scale = new Vector(scale, scale);
+
+    this.background.graphics.use(sprite);
+}
 
     override onPreLoad(loader: DefaultLoader): void {
-        this.backgrounds.forEach(image => loader.addResource(image));
+        // nothing
     }
 
     override onActivate(context: SceneActivationContext<unknown>): void {

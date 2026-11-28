@@ -1,36 +1,80 @@
 
+import drivingCarefully from './images/driving_carefully.png';
+import drivingDangerously from './images/driving_dangerously.png';
 export interface Event {
     title: string;
-    id: SubEventId;
+    id: number;
     subevents: SubEvent[];
 }
 
 export interface SubEvent {
-    id: SubEventId;
+    id: number;
     description: string;
     image: string;
     choices: Option[];
 }
 
-interface SubEventId {
-    id: string;
-}
-
 interface Option {
     text: string;
-    goesTo: SubEventId;
+    goesTo: number;
+    sanityChange: number;
+    batteryChange: number;
 }
 
-const events: SubEvent[] = [];
-//load events  
+export function isSubEvent(
+    event: Event | SubEvent
+): event is SubEvent {
+    return 'image' in event && 'choices' in event;
+}
 
-export function lookUpEvent(eventId: SubEventId): SubEvent | null {
-    for (const event of events) {
-        if (event.id === eventId) {
-            return event;
-        }
+const events: Event[] = [
+    {
+        title: 'Driving Event',
+        id: 0,
+        subevents :[{
+            id: 0,
+            description: 'Safe Drive',
+            image: drivingCarefully,
+            choices: [
+                {
+                    text: 'drive carefully',
+                    goesTo: 1,
+                    sanityChange: -30,
+                    batteryChange: 0
+                },
+                {
+                    text: 'drive dangerously',
+                    goesTo: 2,
+                    sanityChange: 0,
+                    batteryChange: -30
+                }
+            ]
+        }]
     }
-    return null;
+];
+
+export function lookUpEvent(eventId: number): Event | null {
+    return events.find(event => event.id === eventId) ?? null;
+}
+
+// Find a subevent by its ID within an event
+export function lookUpSubEvent(
+    eventId: number,
+    subEventId: number
+): SubEvent | null {
+    const event = lookUpEvent(eventId);
+
+    if (!event) return null;
+
+    return event.subevents.find(
+        subEvent => subEvent.id === subEventId
+    ) ?? null;
+}
+
+export function getInitialSubEvent(eventId: number): SubEvent | null {
+    const event = lookUpEvent(eventId);
+
+    return event?.subevents[0] ?? null;
 }
 
 export function findKeyPressed(key: string) {
@@ -43,17 +87,26 @@ export function findKeyPressed(key: string) {
             return 3;
         case 'Digit4':
             return 4;
+        default:
+            return undefined;
     }
 }
 
-export function findNextEvent(currentEventId: SubEventId, choiceIndex: number | undefined): SubEvent | null {
-    if (choiceIndex === null || choiceIndex === undefined) {
-        return null;
-    }
-    const event = lookUpEvent(currentEventId);
-    if (event) {
-        const nextId = event.choices[choiceIndex].goesTo;
-        return lookUpEvent(nextId);
-    }
-    return null;
+export function findNextEvent(
+    eventId: number,
+    currentSubEventId: number,
+    choiceIndex: number
+): SubEvent | null {
+    const currentSubEvent = lookUpSubEvent(
+        eventId,
+        currentSubEventId
+    );
+
+    if (!currentSubEvent) return null;
+
+    const choice = currentSubEvent.choices[choiceIndex];
+
+    if (!choice) return null;
+
+    return lookUpSubEvent(eventId, choice.goesTo);
 }
