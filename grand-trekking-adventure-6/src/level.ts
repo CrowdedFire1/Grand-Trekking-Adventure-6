@@ -1,6 +1,6 @@
 import { Actor, DefaultLoader, Engine, ExcaliburGraphicsContext, ImageSource, Scene, SceneActivationContext, Vector } from "excalibur";
 import { Player } from "./player";
-import { BottomBar, Hud, PhoneBattery, SanityMeter } from "./hud";
+import { BottomBar, Hud, OptionArea, PhoneBattery, SanityMeter } from "./hud";
 import { findKeyPressed, findNextEvent, SubEvent, Event, isSubEvent, lookUpEvent, getInitialSubEvent } from "./events";
 
 export class MyLevel extends Scene {
@@ -42,12 +42,26 @@ export class MyLevel extends Scene {
             )
         );
 
+        //bottom bar
+        const bottombar = new BottomBar(
+                new Vector(0, height - height/4),
+                new Vector(width, height/4)
+            )
+        const optionArea = new OptionArea(
+            new Vector(0, 0),
+            new Vector(width, height/4)
+        );
+        bottombar.addChild(optionArea);
+        hud.addChild(bottombar);
+        (bottombar.children[0] as OptionArea).updateText(this.currentBackground?.choices.map(choice => choice.text).join('\n'));
+        
         hud.addChild(
             new BottomBar(
                 new Vector(0, height - height/4),
                 new Vector(width, height/4)
             )
         );
+
 
         // sidebar
         hud.addChild(
@@ -88,6 +102,9 @@ export class MyLevel extends Scene {
             }
 
             this.currentBackground = nextSubEvent;
+            console.log('voop')
+            console.log(this.currentBackground.choices.map((choice, index) => `${index + 1}. ` + choice.text).join('\n'));
+            (bottombar.children[0] as OptionArea).updateText(this.currentBackground.choices.map(choice => choice.text).join('\n'));
 
             this.updateBackground();
         });

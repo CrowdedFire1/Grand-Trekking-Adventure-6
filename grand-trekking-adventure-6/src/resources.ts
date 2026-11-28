@@ -4,7 +4,6 @@ import swordPath from './images/sword.png'; // Webpack asset/resource loader wil
 // It is convenient to put your resources in one place
 export const Resources = {
   Sword: new ImageSource(swordPath),
-  Player: new ImageSource('./images/player.png'),
 } as const;
 
 // We build a loader and add all of our resources to the boot loader
