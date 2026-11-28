@@ -1,8 +1,11 @@
-import { DefaultLoader, Engine, ExcaliburGraphicsContext, Scene, SceneActivationContext, Vector } from "excalibur";
+import { Actor, DefaultLoader, Engine, ExcaliburGraphicsContext, ImageSource, Scene, SceneActivationContext, Vector } from "excalibur";
 import { Player } from "./player";
 import { BottomBar, Hud, PhoneBattery, SanityMeter } from "./hud";
 
 export class MyLevel extends Scene {
+    private background!: ex.Actor;
+    private currentBackground = 0;
+
     override onInitialize(engine: Engine): void {
         const width = engine.screen.contentArea.width;
         const height = engine.screen.contentArea.height;
@@ -38,11 +41,50 @@ export class MyLevel extends Scene {
             )
         );
 
+        // sidebar
+        hud.addChild(
+            new BottomBar(
+                new Vector(width/4 * 3, height - height/4),
+                new Vector(width/4, height)
+            )
+        );
+
         this.add(hud);
+
+        this.background = new Actor({
+            x: 0,
+            y: 0,
+            z: -1,
+            width: width/4 * 3,
+            height: height/4 * 3
+        });
+
+        this.background.graphics.use(
+            this.backgrounds[0].toSprite()
+        );
+
+        this.add(this.background);
+
+        engine.input.keyboard.on('press', (evt) => {
+            if (evt.key === 'KeyB') {
+                this.currentBackground =
+                    (this.currentBackground + 1) % this.backgrounds.length;
+
+                this.background.graphics.use(
+                    this.backgrounds[this.currentBackground].toSprite()
+                );
+            }
+        });
     }
 
+    private backgrounds = [
+        new ImageSource('/assets/background1.png'),
+        new ImageSource('/assets/background2.png'),
+        new ImageSource('/assets/background3.png')
+    ];
+
     override onPreLoad(loader: DefaultLoader): void {
-        // Add any scene specific resources to load
+        this.backgrounds.forEach(image => loader.addResource(image));
     }
 
     override onActivate(context: SceneActivationContext<unknown>): void {
