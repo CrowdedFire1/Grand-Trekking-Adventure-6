@@ -3,6 +3,10 @@ import drivingCarefully from './images/driving_carefully.png';
 import drivingDangerously from './images/driving_dangerously.png';
 import car from './images/car.jpg';
 import crashedCar from './images/crashedcar.jpg';
+import field_day from './images/field_day.png';
+import field_day_tent from './images/field_day_tent.png';
+import field_day_bad_tent from './images/field_day_bad_tent.png';
+import field_day_tent_claude from './images/field_day_tent_claude.png';
 
 export interface Event {
     title: string;
@@ -52,11 +56,11 @@ export function isSubEvent(
 
 const events: Event[] = [
     {
-        title: 'Driving Event',
+        title: 'Driving to the campsite',
         id: 0,
         subevents :[{
             id: 0,
-            description: 'Safe Drive',
+            description: "You're on your way to the campsite in your BRAND NEW nissan micra. You should probably drive safely, but the urge to text and drive is strong...",
             image: car,
             choices: [
                 {
@@ -75,7 +79,7 @@ const events: Event[] = [
         },
         {
             id: 1,
-            description: 'Drive carefully',
+            description: 'Somehow you overcome the urge to doomscroll and drive carefully to your destination',
             image: drivingCarefully,
             choices: [
                 {
@@ -88,7 +92,7 @@ const events: Event[] = [
         },
         {
             id: 2,
-            description: 'Drive dangerous',
+            description: "You text and watch reels while you drive, driving shouldn't be an excuse to miss out on quality doomscrolling time!",
             image: drivingDangerously,
             choices: [
                 {
@@ -101,11 +105,11 @@ const events: Event[] = [
         },
         {
             id: 3,
-            description: 'Arrive at campsite',
+            description: 'You arrive at the campsite unscathed, but bored (-sanity)',
             image: car,
             choices: [
                 {
-                    text: 'You parked your car safely',
+                    text: 'Next event',
                     goesTo: -1,
                     sanityChange: 0,
                     batteryChange: 0
@@ -114,94 +118,86 @@ const events: Event[] = [
         },
         {
             id: 4,
-            description: 'You parked your car in a ditch',
+            description: 'You parked your car in a ditch, those were some good reels! (-battery)',
             image: crashedCar,
             choices: [
                 {
-                    text: '',
+                    text: 'Next event',
                     goesTo: -1,
                     sanityChange: 0,
                     batteryChange: 0
                 },
             ]
-        }
-    ]
-    },
-    {
-        title: 'Campsite event',
+        }],
+    },{
+        title: 'Pitching a tent',
         id: 1,
-        subevents :[{
+        subevents:[{
             id: 0,
-            description: 'Campsite',
-            image: car,
+            description: 'You attempt to pitch your tent but the instruction manual is missing! what do you do?',
+            image: field_day,
             choices: [
-                {
-                    text: 'drive carefully',
+                { 
+                    text: 'Use the mighty power of your brain to overcome the problem',
                     goesTo: 1,
-                    sanityChange: -30,
-                    batteryChange: 0
+                    sanityChange: -20,
+                    batteryChange: 0,
                 },
-                {
-                    text: 'drive dangerously',
+                { 
+                    text: 'Ask ChatGPT',
                     goesTo: 2,
                     sanityChange: 0,
-                    batteryChange: -30
-                }
+                    batteryChange: -20,
+                },
+                { 
+                    text: 'Ask claude',
+                    goesTo: 3,
+                    sanityChange: 0,
+                    batteryChange: 0,
+                },
             ]
         },
         {
             id: 1,
-            description: 'Drive carefully',
-            image: drivingCarefully,
+            description: 'You use your brain and manage to put the tent together successfully... you are stupid... your brain hurts... (-sanity)',
+            image: field_day_tent,
             choices: [
-                {
-                    text: 'Arrive at campsite',
-                    goesTo: 3,
-                    sanityChange: -30,
-                    batteryChange: 0
+                { 
+                    text: 'Next event',
+                    goesTo: -1,
+                    sanityChange: 0,
+                    batteryChange: 0,
                 },
             ]
         },
-        {
+         {
             id: 2,
-            description: 'Drive dangerous',
-            image: drivingDangerously,
+            description: 'You use your phone to ask chatGPT for help with pitching your tent, looking good! (-battery)',
+            image: field_day_bad_tent,
             choices: [
-                {
-                    text: 'Arrive at campsite',
-                    goesTo: 4,
-                    sanityChange: 0,
-                    batteryChange: -30
-                }
-            ]
-        },
-        {
-            id: 3,
-            description: 'Arrive at campsite',
-            image: car,
-            choices: [
-                {
-                    text: 'You parked your car safely',
+                { 
+                    text: 'Next event',
                     goesTo: -1,
                     sanityChange: 0,
-                    batteryChange: 0
+                    batteryChange: -20,
                 },
             ]
         },
-        {
-            id: 4,
-            description: 'You parked your car in a ditch',
-            image: crashedCar,
+         {
+            id: 1,
+            description: 'You ask your buddy claude for some help, what a swell guy!',
+            image: field_day_tent_claude,
             choices: [
-                {
-                    text: '',
+                { 
+                    text: 'Next event',
                     goesTo: -1,
                     sanityChange: 0,
-                    batteryChange: 0
+                    batteryChange: 0,
                 },
             ]
         }
-    ]
+    
+        ],
     }
 ];
 
