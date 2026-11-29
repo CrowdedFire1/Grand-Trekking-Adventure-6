@@ -4,6 +4,7 @@ import { MyLevel } from "./level";
 import { Hud, PhoneBattery, SanityMeter } from "./hud";
 
 
+// @ts-ignore CSS is loaded by the bundler, not TypeScript.
 import "./style.css";
 // Goal is to keep main.ts small and just enough to configure the engine
 

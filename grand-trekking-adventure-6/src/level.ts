@@ -7,8 +7,8 @@ import { Color, Font, FontUnit, Label } from "excalibur";
 
 import choiceSound from "./sounds/ding.mp3";
 
-const width = 1920;  
-const height = 1080; 
+const width = 1920;  //engine.screen.contentArea.width;
+const height = 1080; //engine.screen.contentArea.height;
 const topHeight = height * 0.75; //810
 const bottomHeight = height * 0.25; //270
 
@@ -36,7 +36,7 @@ export class MyLevel extends Scene {
 
         const signWidth = 720;
         const signHeight = 200;
-       const titleSignArea = new TitleSignArea( new Vector(width / 2 - 360, signHeight / 2 - 100), new Vector(signWidth, signHeight), this.currentEvent.title) //TODO: change this to position TEXT propely
+       const titleSignArea = new TitleSignArea( new Vector(width / 2, signHeight / 2), new Vector(signWidth, signHeight), "howdy")
 
         const hud = new Hud(
             new Vector(0, 0),
@@ -65,13 +65,18 @@ export class MyLevel extends Scene {
                 new Vector(width, height/4)
             )
         const optionArea = new OptionArea(
+            new Vector(0, 50),
+            new Vector(width, height/4)
+        );
+        const bottomtext = new OptionArea(
             new Vector(0, 0),
             new Vector(width, height/4)
         );
         bottombar.addChild(optionArea);
+        bottombar.addChild(bottomtext);
         hud.addChild(bottombar);
-        (bottombar.children[0] as OptionArea).updateText(this.currentBackground?.choices.map(choice => choice.text).join('\n'));
-        
+        (bottombar.children[0] as OptionArea).updateText(this.currentBackground?.choices.map((choice, index) => `${index + 1}. ` + choice.text).join('\n'));
+        (bottombar.children[1] as OptionArea).updateText(this.currentBackground?.description);
         // hud.addChild(
         //     new BottomBar(
         //         new Vector(0, height - height/4),
