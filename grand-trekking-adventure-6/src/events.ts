@@ -297,7 +297,7 @@ export function findNextEvent(
     eventId: number,
     currentSubEventId: number,
     choiceIndex: number
-): SubEvent | null {
+): SubEvent | null | undefined {
     const currentSubEvent = lookUpSubEvent(
         eventId,
         currentSubEventId
@@ -308,6 +308,7 @@ export function findNextEvent(
     const choice = currentSubEvent.choices[choiceIndex];
 
     if (!choice) return null;
+    if (choice.goesTo === -1) return undefined;
 
     return lookUpSubEvent(eventId, choice.goesTo);
 }

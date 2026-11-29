@@ -21,12 +21,16 @@ export class PhoneBattery extends ScreenElement {
     this.graphics.use(new BarGraphic(Color.Green, Color.Yellow, Color.Red, dims.x, dims.y));
   }
 
-  takeDamage(damageAmount: number) {
-    this.currentPercentage -= damageAmount;
+  changePercentage(amount: number) {
+    this.currentPercentage = Math.max(
+        0,
+        Math.min(100, this.currentPercentage + amount)
+    );
 
-    let percent = this.currentPercentage / this.maxPercentage;
+    const percent = this.currentPercentage / 100;
+
     (this.graphics.current as BarGraphic).updatePercent(percent);
-  }
+}
 }
 
 export class SanityMeter extends ScreenElement {
@@ -44,12 +48,16 @@ export class SanityMeter extends ScreenElement {
     this.graphics.use(new BarGraphic(Color.Blue, Color.ExcaliburBlue, Color.Black, dims.x, dims.y));
   }
 
-  takeDamage(damageAmount: number) {
-    this.currentPercentage -= damageAmount;
+  changePercentage(amount: number) {
+    this.currentPercentage = Math.max(
+        0,
+        Math.min(100, this.currentPercentage + amount)
+    );
 
-    let percent = this.currentPercentage / this.maxPercentage;
+    const percent = this.currentPercentage / 100;
+
     (this.graphics.current as BarGraphic).updatePercent(percent);
-  }
+}
 }
 
 export class Hud extends ScreenElement {
