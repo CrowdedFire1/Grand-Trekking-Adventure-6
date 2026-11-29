@@ -29,7 +29,7 @@ export class MyLevel extends Scene {
         this.currentEvent = lookUpEvent(this.eventId);
         this.currentBackground = getInitialSubEvent(this.eventId);
         this.updateBackground();
-        this.choiceSound = new Sound(this.currentBackground?.sounds[0] ?? choiceSound);
+        this.choiceSound = new Sound(this.currentBackground?.sounds[0] );
         this.choiceSound.load();
       
         const centreX = width / 2;

@@ -37,13 +37,10 @@ module.exports = {
       use: ["style-loader", "css-loader"]
       },
        {
-        test: /\.mp3$/i,
+        test: /\.mp3|wav$/i,
         type: "asset/resource",
       },
-      {
-        test: /\.wav$/i,
-        type: "asset/resource",
-      },
+    
     ],
   },
   resolve: {

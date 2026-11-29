@@ -10,6 +10,8 @@ import field_day_tent_claude from './images/field_day_tent_claude.png';
 import engine from './sounds/engine.mp3';
 import crash from './sounds/crash.mp3';
 import field_night_tent from './images/field_night_tent.png';
+import driving_dangeriously from './sounds/edited/driving_dangerously.wav';
+
 
 
 export interface Event {
@@ -101,7 +103,7 @@ const events: Event[] = [
             id: 2,
             description: "You text and watch reels while you drive, driving shouldn't be an excuse to miss out on quality doomscrolling time!",
             image: drivingDangerously,
-            sounds: [],
+            sounds: [drivingDangerously],
             choices: [
                 {
                     text: 'Arrive at campsite',
