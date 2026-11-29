@@ -28,6 +28,26 @@ export function isSubEvent(
     return 'image' in event && 'choices' in event;
 }
 
+// const events: Event[] =[
+//     {
+//         title: '',
+//         id: ,
+//         subevents:[{
+//             id: ,
+//             description: '',
+//             image: ,
+//             choices [
+//                 { 
+//                     text: '',
+//                     goesTo: ,
+//                     sanityChange: ,
+//                     BatteryChange: ,
+//                 },
+//             ]
+//         }]
+//     }
+// ]
+
 const events: Event[] = [
     {
         title: 'Driving Event',
