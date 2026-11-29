@@ -7,6 +7,8 @@ import field_day from './images/field_day.png';
 import field_day_tent from './images/field_day_tent.png';
 import field_day_bad_tent from './images/field_day_bad_tent.png';
 import field_day_tent_claude from './images/field_day_tent_claude.png';
+import field_night_tent from './images/field_night_tent.png';
+
 
 export interface Event {
     title: string;
@@ -198,6 +200,57 @@ const events: Event[] = [
         }
     
         ],
+    },
+    {
+        title: 'Sounds in the night',
+        id: 2,
+        subevents:[{
+            id: 0,
+            description: 'As you try to sleep you hear strange sounds from a nearby campervan...',
+            image: field_night_tent,
+            choices: [
+                { 
+                    text: 'Ask them to be quiet',
+                    goesTo: 1,
+                    sanityChange: -20,
+                    batteryChange: 0,
+                },
+                { 
+                    text: 'Put your headphones on and try to ignore them',
+                    goesTo: 2,
+                    sanityChange: 0,
+                    batteryChange: -20,
+                },
+                
+            ]
+        }, {
+            id: 1,
+            description: 'You go and confront the noisy neighbours... as they open the door you witness such horrible things (-sanity)',
+            image: field_night_tent,
+            choices: [
+                { 
+                    text: 'next event',
+                    goesTo: -1,
+                    sanityChange: -20,
+                    batteryChange: 0,
+                },
+                
+            ]
+        }, {
+    id: 0,
+            description: 'You put on your headphones and try to sleep (-battery)',
+            image: field_night_tent,
+            choices: [
+                { 
+                    text: 'next event',
+                    goesTo: -1,
+                    sanityChange: -20,
+                    batteryChange: 0,
+                },
+
+                
+            ]
+        }]
     }
 ];
 
