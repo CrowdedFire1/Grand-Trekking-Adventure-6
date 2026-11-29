@@ -52,11 +52,11 @@ export function isSubEvent(
 
 const events: Event[] = [
     {
-        title: 'Driving Event',
+        title: 'Driving to the campsite',
         id: 0,
         subevents :[{
             id: 0,
-            description: 'Safe Drive',
+            description: "You're on your way to the campsite in your BRAND NEW nissan micra. You should probably drive safely, but the urge to text and drive is strong...",
             image: car,
             choices: [
                 {
@@ -75,7 +75,7 @@ const events: Event[] = [
         },
         {
             id: 1,
-            description: 'Drive carefully',
+            description: 'Somehow you overcome the urge to doomscroll and drive carefully to your destination',
             image: drivingCarefully,
             choices: [
                 {
@@ -88,7 +88,7 @@ const events: Event[] = [
         },
         {
             id: 2,
-            description: 'Drive dangerous',
+            description: "You text and watch reels while you drive, driving shouldn't be an excuse to miss out on quality doomscrolling time!",
             image: drivingDangerously,
             choices: [
                 {
@@ -101,11 +101,11 @@ const events: Event[] = [
         },
         {
             id: 3,
-            description: 'Arrive at campsite',
+            description: 'You arrive at the campsite unscathed, but bored (-sanity)',
             image: car,
             choices: [
                 {
-                    text: 'You parked your car safely',
+                    text: 'Next event',
                     goesTo: -1,
                     sanityChange: 0,
                     batteryChange: 0
@@ -114,11 +114,11 @@ const events: Event[] = [
         },
         {
             id: 4,
-            description: 'You parked your car in a ditch',
+            description: 'You parked your car in a ditch, those were some good reels! (-battery)',
             image: crashedCar,
             choices: [
                 {
-                    text: '',
+                    text: 'Next event',
                     goesTo: -1,
                     sanityChange: 0,
                     batteryChange: 0
