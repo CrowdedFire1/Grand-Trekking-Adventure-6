@@ -2,7 +2,7 @@
 import drivingCarefully from './images/driving_carefully.png';
 import drivingDangerously from './images/driving_dangerously.png';
 import car from './images/car.jpg';
-import crashedCar from './images/crashedcar.png';
+import crashedCar from './images/crashedcar.jpg';
 
 export interface Event {
     title: string;
@@ -126,6 +126,82 @@ const events: Event[] = [
             ]
         }
     ]
+    },
+    {
+        title: 'Campsite event',
+        id: 1,
+        subevents :[{
+            id: 0,
+            description: 'Campsite',
+            image: car,
+            choices: [
+                {
+                    text: 'drive carefully',
+                    goesTo: 1,
+                    sanityChange: -30,
+                    batteryChange: 0
+                },
+                {
+                    text: 'drive dangerously',
+                    goesTo: 2,
+                    sanityChange: 0,
+                    batteryChange: -30
+                }
+            ]
+        },
+        {
+            id: 1,
+            description: 'Drive carefully',
+            image: drivingCarefully,
+            choices: [
+                {
+                    text: 'Arrive at campsite',
+                    goesTo: 3,
+                    sanityChange: -30,
+                    batteryChange: 0
+                },
+            ]
+        },
+        {
+            id: 2,
+            description: 'Drive dangerous',
+            image: drivingDangerously,
+            choices: [
+                {
+                    text: 'Arrive at campsite',
+                    goesTo: 4,
+                    sanityChange: 0,
+                    batteryChange: -30
+                }
+            ]
+        },
+        {
+            id: 3,
+            description: 'Arrive at campsite',
+            image: car,
+            choices: [
+                {
+                    text: 'You parked your car safely',
+                    goesTo: -1,
+                    sanityChange: 0,
+                    batteryChange: 0
+                },
+            ]
+        },
+        {
+            id: 4,
+            description: 'You parked your car in a ditch',
+            image: crashedCar,
+            choices: [
+                {
+                    text: '',
+                    goesTo: -1,
+                    sanityChange: 0,
+                    batteryChange: 0
+                },
+            ]
+        }
+    ]
     }
 ];
 
@@ -172,7 +248,7 @@ export function findNextEvent(
     eventId: number,
     currentSubEventId: number,
     choiceIndex: number
-): SubEvent | null {
+): SubEvent | null | undefined {
     const currentSubEvent = lookUpSubEvent(
         eventId,
         currentSubEventId
@@ -183,6 +259,7 @@ export function findNextEvent(
     const choice = currentSubEvent.choices[choiceIndex];
 
     if (!choice) return null;
+    if (choice.goesTo === -1) return undefined;
 
     return lookUpSubEvent(eventId, choice.goesTo);
 }

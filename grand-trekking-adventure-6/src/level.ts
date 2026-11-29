@@ -17,7 +17,9 @@ export class MyLevel extends Scene {
     private background!: ex.Actor;
     private currentBackground: SubEvent | null = null;
     private currentEvent: Event | null = null;
-    private readonly eventId = 0;
+    private eventId = 0;
+    private currentBatteryChanges: number = 0;
+    private currentSanityChanges: number = 0;
 
     private choiceSound = new Sound(choiceSound);
  
@@ -44,20 +46,18 @@ export class MyLevel extends Scene {
         );
 
         hud.addChild(titleSignArea);
-
-        hud.addChild(
-            new PhoneBattery(
+        const batterymeter = new PhoneBattery(
                 new Vector(width - margin - 40, centreY - 250),
                 new Vector(20, 500)
-            )
-        );
-
+            );
         hud.addChild(
-            new SanityMeter(
+            batterymeter
+        );
+        const sanitymeter = new SanityMeter(
                 new Vector(width - margin - 10, centreY - 250),
                 new Vector(20, 500)
-            )
-        );
+            );
+        hud.addChild(sanitymeter);
 
         //bottom bar
         const bottombar = new BottomBar(
@@ -105,12 +105,29 @@ export class MyLevel extends Scene {
         });
         this.add(this.background);
 
+        const applyStatusChanges = () => {
+            console.log('takefamage ')
+            console.log(this.currentBatteryChanges, this.currentSanityChanges);
+            batterymeter.changePercentage(this.currentBatteryChanges);
+            sanitymeter.changePercentage(this.currentSanityChanges);
+            this.currentBatteryChanges = 0;
+            this.currentSanityChanges = 0;
+        }
+
         engine.input.keyboard.on('press', (evt) => {
             const choiceIndex = findKeyPressed(evt.key);
 
             if (choiceIndex === undefined || !this.currentBackground) {
                 return;
             }
+            const choice = this.currentBackground.choices[choiceIndex];
+
+            if (!choice) {
+                console.warn(`No choice at index ${choiceIndex}`);
+                return;
+            }
+            this.currentBatteryChanges += choice.batteryChange;
+            this.currentSanityChanges += choice.sanityChange;
 
             const nextSubEvent = findNextEvent(
                 this.eventId,
@@ -118,10 +135,24 @@ export class MyLevel extends Scene {
                 choiceIndex
             );
 
-            if (!nextSubEvent) {
+            if (nextSubEvent === null) {
                 console.log('No valid event for this choice');
                 return;
             }
+
+            if (nextSubEvent === undefined) {
+                console.log('made it to next event')
+                applyStatusChanges();
+                this.eventId = 1;
+                this.currentEvent = lookUpEvent(this.eventId);
+                this.currentBackground = getInitialSubEvent(this.eventId);
+                optionArea.updateText(this.currentBackground?.choices.map((choice, index) => `${index + 1}. ` + choice.text).join('\n'));
+                titleSignArea.updateText(this.currentBackground?.description);
+                this.updateBackground();
+                return;
+            }
+
+
             this.choiceSound.play();
             this.currentBackground = nextSubEvent;
             console.log('voop')
