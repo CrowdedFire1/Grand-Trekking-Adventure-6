@@ -1,6 +1,6 @@
 import { Sound, Actor, DefaultLoader, Engine, ExcaliburGraphicsContext, ImageSource, Scene, SceneActivationContext, Vector } from "excalibur";
 import { Player } from "./player";
-import { BottomBar, Hud, OptionArea, PhoneBattery, SanityMeter } from "./hud";
+import { BottomBar, Hud, OptionArea, PhoneBattery, SanityMeter, TitleSignArea, signImage } from "./hud";
 import { findKeyPressed, findNextEvent, SubEvent, Event, isSubEvent, lookUpEvent, getInitialSubEvent } from "./events";
 
 import { Color, Font, FontUnit, Label } from "excalibur";
@@ -33,10 +33,14 @@ export class MyLevel extends Scene {
 
         const margin = 10;
 
+       const titleSignArea = new TitleSignArea( new Vector(300, 200), new Vector(240, 160), "howdy")
+
         const hud = new Hud(
             new Vector(0, 0),
             new Vector(width, height)
         );
+
+        hud.addChild(titleSignArea);
 
         hud.addChild(
             new PhoneBattery(
@@ -141,6 +145,7 @@ export class MyLevel extends Scene {
 
     override onPreLoad(loader: DefaultLoader): void {
         loader.addResource(this.choiceSound);
+        loader.addResource(signImage);
     }
 
     override onActivate(context: SceneActivationContext<unknown>): void {
