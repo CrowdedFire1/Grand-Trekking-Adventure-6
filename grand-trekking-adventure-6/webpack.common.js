@@ -40,6 +40,10 @@ module.exports = {
         test: /\.mp3$/i,
         type: "asset/resource",
       },
+      {
+        test: /\.wav$/i,
+        type: "asset/resource",
+      },
     ],
   },
   resolve: {

@@ -7,14 +7,9 @@ import field_day from './images/field_day.png';
 import field_day_tent from './images/field_day_tent.png';
 import field_day_bad_tent from './images/field_day_bad_tent.png';
 import field_day_tent_claude from './images/field_day_tent_claude.png';
-<<<<<<< HEAD
 import engine from './sounds/engine.mp3';
 import crash from './sounds/crash.mp3';
-import drivingCarefullySound from './sounds/edited/driving_carefully.mp3';
-import drivingDangerouslySound from './sounds/edited/driving_dangerously.mp3';
-=======
 import field_night_tent from './images/field_night_tent.png';
->>>>>>> b1d02a65dec0d708161637b6441e3d2c3f34f939
 
 
 export interface Event {
@@ -134,7 +129,7 @@ const events: Event[] = [
             id: 4,
             description: 'You parked your car in a ditch, those were some good reels! (-battery)',
             image: crashedCar,
-            sounds: [],
+            sounds: [crash],
             choices: [
                 {
                     text: 'Next event',
@@ -225,6 +220,7 @@ const events: Event[] = [
             id: 0,
             description: 'As you try to sleep you hear strange sounds from a nearby campervan...',
             image: field_night_tent,
+            sounds: [],
             choices: [
                 { 
                     text: 'Ask them to be quiet',
@@ -244,6 +240,7 @@ const events: Event[] = [
             id: 1,
             description: 'You go and confront the noisy neighbours... as they open the door you witness such horrible things (-sanity)',
             image: field_night_tent,
+            sounds: [],
             choices: [
                 { 
                     text: 'next event',
@@ -257,6 +254,7 @@ const events: Event[] = [
     id: 0,
             description: 'You put on your headphones and try to sleep (-battery)',
             image: field_night_tent,
+            sounds: [],
             choices: [
                 { 
                     text: 'next event',
