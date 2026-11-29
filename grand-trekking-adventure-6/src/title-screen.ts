@@ -32,7 +32,7 @@ export class TitleScreen extends Scene {
 
     // Keep the splash visible for 2 seconds, then fade out and switch scenes.
     setTimeout(() => {
-      engine.goToScene("start", {
+      engine.goToScene("prerollSplash", {
         sourceOut: new FadeInOut({
           duration: 800,
           direction: "out"
