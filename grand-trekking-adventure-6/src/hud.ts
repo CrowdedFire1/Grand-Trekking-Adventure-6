@@ -1,8 +1,10 @@
 import { Actor, Color, Rectangle, GraphicsGroup, ScreenElement, Text, Vector, FontUnit, Font, TextAlign, Sprite, ImageSource } from "excalibur";
 import { BarGraphic } from "./customGraphic";
 import signpost from "./images/signpost.png";
+import wood from "./images/wood.jpg";
 
 export const signImage = new ImageSource(signpost);
+export const woodImage = new ImageSource(wood);
 
 export class PhoneBattery extends ScreenElement {
   currentPercentage: number;
@@ -185,12 +187,17 @@ export class BottomBar extends ScreenElement {
       height: dims.y,
     });
 
-    this.graphics.add(
-      new Rectangle({
-        width: dims.x,
-        height: dims.y,
-        color: Color.Orange,
-      })
-    );
+    woodImage.load().then(() => {
+      const sprite = woodImage.toSprite({
+        destSize: {
+          width: dims.x,
+          height: dims.y
+        }
+      });
+
+      this.graphics.use(sprite);
+    }).catch(error => {
+      console.error('Failed to load wood texture:', error);
+    });
   }
 }

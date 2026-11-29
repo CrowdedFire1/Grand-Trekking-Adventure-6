@@ -2,6 +2,8 @@
 import drivingCarefully from './images/driving_carefully.png';
 import drivingDangerously from './images/driving_dangerously.png';
 import car from './images/car.jpg';
+import crashedCar from './images/crashedcar.png';
+
 export interface Event {
     title: string;
     id: number;
@@ -77,17 +79,11 @@ const events: Event[] = [
             image: drivingCarefully,
             choices: [
                 {
-                    text: 'drive carefully',
-                    goesTo: 1,
+                    text: 'Arrive at campsite',
+                    goesTo: 3,
                     sanityChange: -30,
                     batteryChange: 0
                 },
-                {
-                    text: 'drive dangerously',
-                    goesTo: 2,
-                    sanityChange: 0,
-                    batteryChange: -30
-                }
             ]
         },
         {
@@ -97,9 +93,9 @@ const events: Event[] = [
             choices: [
                 {
                     text: 'Arrive at campsite',
-                    goesTo: 3,
+                    goesTo: 4,
                     sanityChange: 0,
-                    batteryChange: 0
+                    batteryChange: -30
                 }
             ]
         },
@@ -109,29 +105,24 @@ const events: Event[] = [
             image: car,
             choices: [
                 {
-                    text: 'drive carefully',
-                    goesTo: 1,
-                    sanityChange: -30,
+                    text: 'You parked your car safely',
+                    goesTo: -1,
+                    sanityChange: 0,
                     batteryChange: 0
                 },
+            ]
+        },
+        {
+            id: 4,
+            description: 'You parked your car in a ditch',
+            image: crashedCar,
+            choices: [
                 {
-                    text: 'drive dangerously',
-                    goesTo: 2,
+                    text: '',
+                    goesTo: -1,
                     sanityChange: 0,
-                    batteryChange: -30
+                    batteryChange: 0
                 },
-                {
-                    text: 'drive dangerously',
-                    goesTo: 2,
-                    sanityChange: 0,
-                    batteryChange: -30
-                },
-                {
-                    text: 'drive dangerously',
-                    goesTo: 2,
-                    sanityChange: 0,
-                    batteryChange: -30
-                }
             ]
         }
     ]

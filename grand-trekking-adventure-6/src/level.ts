@@ -36,7 +36,7 @@ export class MyLevel extends Scene {
 
         const signWidth = 720;
         const signHeight = 200;
-       const titleSignArea = new TitleSignArea( new Vector(width / 2, signHeight / 2), new Vector(signWidth, signHeight), "howdy")
+        const titleSignArea = new TitleSignArea( new Vector(width/2 - signWidth/2, 0), new Vector(signWidth, signHeight), this.currentEvent?.title ?? 'Forest');
 
         const hud = new Hud(
             new Vector(0, 0),
@@ -65,7 +65,7 @@ export class MyLevel extends Scene {
                 new Vector(width, height/4)
             )
         const optionArea = new OptionArea(
-            new Vector(0, 50),
+            new Vector(0, 100),
             new Vector(width, height/4)
         );
         const bottomtext = new OptionArea(
