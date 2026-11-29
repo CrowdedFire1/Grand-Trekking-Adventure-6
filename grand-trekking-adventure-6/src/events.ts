@@ -3,6 +3,7 @@ import drivingCarefully from './images/driving_carefully.png';
 import drivingDangerously from './images/driving_dangerously.png';
 import car from './images/car.jpg';
 import crashedCar from './images/crashedcar.jpg';
+import field_day from './images/field_day.png';
 
 export interface Event {
     title: string;
@@ -124,8 +125,35 @@ const events: Event[] = [
                     batteryChange: 0
                 },
             ]
-        }
-    ]
+        }],
+    },{
+        title: 'Pitching a tent',
+        id: 1,
+        subevents:[{
+            id: 0,
+            description: 'You attempt to pitch your tent but the instruction manual is missing! what do you do?',
+            image: field_day,
+            choices: [
+                { 
+                    text: 'Use the mighty power of your brain to overcome the problem',
+                    goesTo: 1,
+                    sanityChange: -20,
+                    batteryChange: 0,
+                },
+                { 
+                    text: 'Ask ChatGPT',
+                    goesTo: 2,
+                    sanityChange: 0,
+                    batteryChange: -20,
+                },
+                { 
+                    text: 'Ask claude',
+                    goesTo: 3,
+                    sanityChange: 0,
+                    batteryChange: 0,
+                },
+            ]
+        }],
     }
 ];
 
