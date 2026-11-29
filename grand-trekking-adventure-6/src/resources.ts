@@ -1,4 +1,4 @@
-import { ImageSource, Loader } from "excalibur";
+import { ImageSource, Loader, DefaultLoader, Engine } from "excalibur";
 import swordPath from './images/sword.png'; // Webpack asset/resource loader will find the image path
 
 // It is convenient to put your resources in one place
@@ -12,3 +12,4 @@ export const loader = new Loader();
 for (const res of Object.values(Resources)) {
   loader.addResource(res);
 }
+

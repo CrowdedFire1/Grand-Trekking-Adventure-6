@@ -3,6 +3,8 @@ import { Player } from "./player";
 import { BottomBar, Hud, OptionArea, PhoneBattery, SanityMeter } from "./hud";
 import { findKeyPressed, findNextEvent, SubEvent, Event, isSubEvent, lookUpEvent, getInitialSubEvent } from "./events";
 
+import { Color, Font, FontUnit, Label } from "excalibur";
+
 const width = 1920;  //engine.screen.contentArea.width;
 const height = 1080; //engine.screen.contentArea.height;
 const topHeight = height * 0.75; //810
@@ -59,21 +61,21 @@ export class MyLevel extends Scene {
         hud.addChild(bottombar);
         (bottombar.children[0] as OptionArea).updateText(this.currentBackground?.choices.map(choice => choice.text).join('\n'));
         
-        hud.addChild(
-            new BottomBar(
-                new Vector(0, height - height/4),
-                new Vector(width, height/4)
-            )
-        );
+        // hud.addChild(
+        //     new BottomBar(
+        //         new Vector(0, height - height/4),
+        //         new Vector(width, height/4)
+        //     )
+        // );
 
 
-        // sidebar
-        hud.addChild(
-            new BottomBar(
-                new Vector(width/4 * 3, height - height/4),
-                new Vector(width/4, height)
-            )
-        );
+        // // sidebar
+        // hud.addChild(
+        //     new BottomBar(
+        //         new Vector(width/4 * 3, height - height/4),
+        //         new Vector(width/4, height)
+        //     )
+        // );
 
         this.add(hud);
 
@@ -128,8 +130,7 @@ export class MyLevel extends Scene {
             width / sprite.width,
             topHeight / sprite.height
     );
-    
-    sprite.scale = new Vector(scale, scale);
+        sprite.scale = new Vector(scale, scale);
 
     this.background.graphics.use(sprite);
 }

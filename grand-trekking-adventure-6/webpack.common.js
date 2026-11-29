@@ -18,6 +18,10 @@ module.exports = {
         type: "asset/resource",
       },
       {
+      test: /\.png$/i,
+      type: "asset/inline"
+      },
+      {
         test: /\.js$/,
         use: ["source-map-loader"],
         exclude: [path.resolve(__dirname, "node_modules/excalibur")],
