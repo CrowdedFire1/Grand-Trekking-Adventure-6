@@ -110,14 +110,14 @@ export class TitleSignArea extends ScreenElement {
           },
           {
             graphic: this.textGraphic,
-            offset: new Vector(0,0),
+            offset: new Vector(360,100),
           },
 
         ],
       })
     );
   }
-  
+
   updateText(newText: string | undefined) {
     if (newText === undefined) {
       return;

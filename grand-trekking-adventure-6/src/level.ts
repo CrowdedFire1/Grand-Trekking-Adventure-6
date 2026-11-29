@@ -36,7 +36,7 @@ export class MyLevel extends Scene {
 
         const signWidth = 720;
         const signHeight = 200;
-       const titleSignArea = new TitleSignArea( new Vector(width / 2 - 360, signHeight / 2 - 100), new Vector(signWidth, signHeight), this.currentEvent.title) //TODO: change this to position propely
+       const titleSignArea = new TitleSignArea( new Vector(width / 2 - 360, signHeight / 2 - 100), new Vector(signWidth, signHeight), this.currentEvent.title) //TODO: change this to position TEXT propely
 
         const hud = new Hud(
             new Vector(0, 0),
