@@ -4,6 +4,9 @@ import drivingDangerously from './images/driving_dangerously.png';
 import car from './images/car.jpg';
 import crashedCar from './images/crashedcar.jpg';
 import field_day from './images/field_day.png';
+import field_day_tent from './images/field_day_tent.png';
+import field_day_bad_tent from './images/field_day_bad_tent.png';
+import field_day_tent_claude from './images/field_day_tent_claude.png';
 
 export interface Event {
     title: string;
@@ -153,7 +156,48 @@ const events: Event[] = [
                     batteryChange: 0,
                 },
             ]
-        }],
+        },
+        {
+            id: 1,
+            description: 'You use your brain and manage to put the tent together successfully... you are stupid... your brain hurts... (-sanity)',
+            image: field_day_tent,
+            choices: [
+                { 
+                    text: 'Next event',
+                    goesTo: -1,
+                    sanityChange: 0,
+                    batteryChange: 0,
+                },
+            ]
+        },
+         {
+            id: 2,
+            description: 'You use your phone to ask chatGPT for help with pitching your tent, looking good! (-battery)',
+            image: field_day_bad_tent,
+            choices: [
+                { 
+                    text: 'Next event',
+                    goesTo: -1,
+                    sanityChange: 0,
+                    batteryChange: -20,
+                },
+            ]
+        },
+         {
+            id: 1,
+            description: 'You ask your buddy claude for some help, what a swell guy!',
+            image: field_day_tent_claude,
+            choices: [
+                { 
+                    text: 'Next event',
+                    goesTo: -1,
+                    sanityChange: 0,
+                    batteryChange: 0,
+                },
+            ]
+        }
+    
+        ],
     }
 ];
 
