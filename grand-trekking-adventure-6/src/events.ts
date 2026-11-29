@@ -7,6 +7,11 @@ import field_day from './images/field_day.png';
 import field_day_tent from './images/field_day_tent.png';
 import field_day_bad_tent from './images/field_day_bad_tent.png';
 import field_day_tent_claude from './images/field_day_tent_claude.png';
+import engine from './sounds/engine.mp3';
+import crash from './sounds/crash.mp3';
+import drivingCarefullySound from './sounds/edited/driving_carefully.mp3';
+import drivingDangerouslySound from './sounds/edited/driving_dangerously.mp3';
+
 
 export interface Event {
     title: string;
@@ -18,6 +23,7 @@ export interface SubEvent {
     id: number;
     description: string;
     image: string;
+    sounds: string[];
     choices: Option[];
 }
 
@@ -62,6 +68,7 @@ const events: Event[] = [
             id: 0,
             description: "You're on your way to the campsite in your BRAND NEW nissan micra. You should probably drive safely, but the urge to text and drive is strong...",
             image: car,
+            sounds: [engine],
             choices: [
                 {
                     text: 'drive carefully',
@@ -81,6 +88,7 @@ const events: Event[] = [
             id: 1,
             description: 'Somehow you overcome the urge to doomscroll and drive carefully to your destination',
             image: drivingCarefully,
+            sounds: [],
             choices: [
                 {
                     text: 'Arrive at campsite',
@@ -94,6 +102,7 @@ const events: Event[] = [
             id: 2,
             description: "You text and watch reels while you drive, driving shouldn't be an excuse to miss out on quality doomscrolling time!",
             image: drivingDangerously,
+            sounds: [],
             choices: [
                 {
                     text: 'Arrive at campsite',
@@ -107,6 +116,7 @@ const events: Event[] = [
             id: 3,
             description: 'You arrive at the campsite unscathed, but bored (-sanity)',
             image: car,
+            sounds: [],
             choices: [
                 {
                     text: 'Next event',
@@ -120,6 +130,7 @@ const events: Event[] = [
             id: 4,
             description: 'You parked your car in a ditch, those were some good reels! (-battery)',
             image: crashedCar,
+            sounds: [],
             choices: [
                 {
                     text: 'Next event',
@@ -136,6 +147,7 @@ const events: Event[] = [
             id: 0,
             description: 'You attempt to pitch your tent but the instruction manual is missing! what do you do?',
             image: field_day,
+            sounds: [],
             choices: [
                 { 
                     text: 'Use the mighty power of your brain to overcome the problem',
@@ -161,6 +173,7 @@ const events: Event[] = [
             id: 1,
             description: 'You use your brain and manage to put the tent together successfully... you are stupid... your brain hurts... (-sanity)',
             image: field_day_tent,
+            sounds: [],
             choices: [
                 { 
                     text: 'Next event',
@@ -174,6 +187,7 @@ const events: Event[] = [
             id: 2,
             description: 'You use your phone to ask chatGPT for help with pitching your tent, looking good! (-battery)',
             image: field_day_bad_tent,
+            sounds: [],
             choices: [
                 { 
                     text: 'Next event',
@@ -187,6 +201,7 @@ const events: Event[] = [
             id: 1,
             description: 'You ask your buddy claude for some help, what a swell guy!',
             image: field_day_tent_claude,
+            sounds: [],
             choices: [
                 { 
                     text: 'Next event',

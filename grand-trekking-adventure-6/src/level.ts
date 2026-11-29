@@ -21,14 +21,16 @@ export class MyLevel extends Scene {
     private currentBatteryChanges: number = 0;
     private currentSanityChanges: number = 0;
 
-    private choiceSound = new Sound(choiceSound);
+    private choiceSound: Sound | null = null;
  
     override onInitialize(engine: Engine): void {
-        this.choiceSound.load()
+        
 
         this.currentEvent = lookUpEvent(this.eventId);
         this.currentBackground = getInitialSubEvent(this.eventId);
         this.updateBackground();
+        this.choiceSound = new Sound(this.currentBackground?.sounds[0] ?? choiceSound);
+        this.choiceSound.load();
       
         const centreX = width / 2;
         const centreY = height / 2;
@@ -147,13 +149,14 @@ export class MyLevel extends Scene {
                 this.currentEvent = lookUpEvent(this.eventId);
                 this.currentBackground = getInitialSubEvent(this.eventId);
                 optionArea.updateText(this.currentBackground?.choices.map((choice, index) => `${index + 1}. ` + choice.text).join('\n'));
-                titleSignArea.updateText(this.currentBackground?.description);
+                titleSignArea.updateText(this.currentEvent?.title ?? 'Forest');
                 this.updateBackground();
                 return;
             }
 
-
-            this.choiceSound.play();
+            if (this.choiceSound) {
+                this.choiceSound.play();
+            }
             this.currentBackground = nextSubEvent;
             console.log('voop')
             console.log(this.currentBackground.choices.map((choice, index) => `${index + 1}. ` + choice.text).join('\n'));
@@ -183,7 +186,9 @@ export class MyLevel extends Scene {
 }
 
     override onPreLoad(loader: DefaultLoader): void {
-        loader.addResource(this.choiceSound);
+        if (this.choiceSound) {
+            loader.addResource(this.choiceSound);
+        }
         loader.addResource(signImage);
     }
 
