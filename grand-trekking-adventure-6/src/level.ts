@@ -7,8 +7,8 @@ import { Color, Font, FontUnit, Label } from "excalibur";
 
 import choiceSound from "./sounds/ding.mp3";
 
-const width = 1920;  //engine.screen.contentArea.width;
-const height = 1080; //engine.screen.contentArea.height;
+const width = 1920;  
+const height = 1080; 
 const topHeight = height * 0.75; //810
 const bottomHeight = height * 0.25; //270
 
@@ -36,7 +36,7 @@ export class MyLevel extends Scene {
 
         const signWidth = 720;
         const signHeight = 200;
-       const titleSignArea = new TitleSignArea( new Vector(width / 2, signHeight / 2), new Vector(signWidth, signHeight), "howdy")
+       const titleSignArea = new TitleSignArea( new Vector(width / 2 - 360, signHeight / 2 - 100), new Vector(signWidth, signHeight), this.currentEvent.title) //TODO: change this to position propely
 
         const hud = new Hud(
             new Vector(0, 0),

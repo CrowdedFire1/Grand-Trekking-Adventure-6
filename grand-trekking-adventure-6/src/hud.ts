@@ -117,6 +117,14 @@ export class TitleSignArea extends ScreenElement {
       })
     );
   }
+  
+  updateText(newText: string | undefined) {
+    if (newText === undefined) {
+      return;
+    }
+    this.value = newText;
+    this.textGraphic.text = newText;
+  }
 }
 
 export class OptionArea extends ScreenElement {
