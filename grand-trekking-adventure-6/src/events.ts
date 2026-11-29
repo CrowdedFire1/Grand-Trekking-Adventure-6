@@ -251,7 +251,7 @@ const events: Event[] = [
                 
             ]
         }, {
-    id: 0,
+    id: 2,
             description: 'You put on your headphones and try to sleep (-battery)',
             image: field_night_tent,
             sounds: [],
