@@ -2,7 +2,7 @@
 import drivingCarefully from './images/driving_carefully.png';
 import drivingDangerously from './images/driving_dangerously.png';
 import car from './images/car.jpg';
-import crashedCar from './images/crashedcar.png';
+import crashedCar from './images/crashedcar.jpg';
 
 export interface Event {
     title: string;
