@@ -1,6 +1,7 @@
 import { Color, DisplayMode, Engine, FadeInOut, Vector } from "excalibur";
 import { loader } from "./resources";
 import { MyLevel } from "./level";
+import { TitleScreen } from "./title-screen";
 import { Hud, PhoneBattery, SanityMeter } from "./hud";
 
 
@@ -14,12 +15,13 @@ const game = new Engine({
   backgroundColor: Color.Black,
   pixelArt: true, // pixelArt will turn on the correct settings to render pixel art without jaggies or shimmering artifacts
   scenes: {
+    titlescreen: TitleScreen,
     start: MyLevel
   },
 });
 
 
-game.start('start', { // name of the start scene 'start'
+game.start('titlescreen', { // name of the start scene 'start'
   loader, // Optional loader (but needed for loading images/sounds)
   inTransition: new FadeInOut({ // Optional in transition
     duration: 1000,
