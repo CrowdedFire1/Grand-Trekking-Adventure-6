@@ -1,9 +1,11 @@
-import { Actor, DefaultLoader, Engine, ExcaliburGraphicsContext, ImageSource, Scene, SceneActivationContext, Vector } from "excalibur";
+import { Sound, Actor, DefaultLoader, Engine, ExcaliburGraphicsContext, ImageSource, Scene, SceneActivationContext, Vector } from "excalibur";
 import { Player } from "./player";
 import { BottomBar, Hud, OptionArea, PhoneBattery, SanityMeter } from "./hud";
 import { findKeyPressed, findNextEvent, SubEvent, Event, isSubEvent, lookUpEvent, getInitialSubEvent } from "./events";
 
 import { Color, Font, FontUnit, Label } from "excalibur";
+
+import choiceSound from "./sounds/ding.mp3";
 
 const width = 1920;  //engine.screen.contentArea.width;
 const height = 1080; //engine.screen.contentArea.height;
@@ -17,8 +19,10 @@ export class MyLevel extends Scene {
     private currentEvent: Event | null = null;
     private readonly eventId = 0;
 
+    private choiceSound = new Sound(choiceSound);
  
     override onInitialize(engine: Engine): void {
+        this.choiceSound.load()
 
         this.currentEvent = lookUpEvent(this.eventId);
         this.currentBackground = getInitialSubEvent(this.eventId);
@@ -106,7 +110,7 @@ export class MyLevel extends Scene {
                 console.log('No valid event for this choice');
                 return;
             }
-
+            this.choiceSound.play();
             this.currentBackground = nextSubEvent;
             console.log('voop')
             console.log(this.currentBackground.choices.map((choice, index) => `${index + 1}. ` + choice.text).join('\n'));
@@ -136,7 +140,7 @@ export class MyLevel extends Scene {
 }
 
     override onPreLoad(loader: DefaultLoader): void {
-        // nothing
+        loader.addResource(this.choiceSound);
     }
 
     override onActivate(context: SceneActivationContext<unknown>): void {
