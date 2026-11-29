@@ -33,7 +33,10 @@ export class MyLevel extends Scene {
 
         const margin = 10;
 
-       const titleSignArea = new TitleSignArea( new Vector(300, 200), new Vector(240, 160), "howdy")
+
+        const signWidth = 720;
+        const signHeight = 200;
+       const titleSignArea = new TitleSignArea( new Vector(width / 2, signHeight / 2), new Vector(signWidth, signHeight), "howdy")
 
         const hud = new Hud(
             new Vector(0, 0),
